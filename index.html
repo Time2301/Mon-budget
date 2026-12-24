@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172b40"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Mon Budget">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Mon Budget familial</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+ <div class="top"><div><small>ESPACE FAMILIAL</small><h1>Mon Budget</h1></div><div class="wallet">▣</div></div>
+ <small class="muted">SOLDE DU MOIS</small><div class="balance" id="balance">0,00 €</div>
+ <div class="summary"><div><small>↗ Revenus</small><strong id="income">0,00 €</strong></div><div><small>↘ Dépenses</small><strong id="expenses">0,00 €</strong></div></div>
+</header>
+<nav class="tabs">
+ <button class="active" data-tab="home">Accueil</button><button data-tab="operations">Opérations</button><button data-tab="budget">Budgets</button><button data-tab="savings">Épargne</button>
+</nav>
+<main>
+<section id="home" class="view active">
+ <div class="section-head"><h2>Vue d'ensemble</h2><input id="month" type="month"></div>
+ <article class="panel"><div class="row"><div><small>Budget mensuel global</small><h2 id="budgetTotal">À définir</h2></div><span class="pill" id="budgetPercent">0 %</span></div><div class="progress"><i id="progressBar"></i></div><div class="row small"><span id="spentText">Dépensé : 0 €</span><b id="remainingText">Reste : 0 €</b></div></article>
+ <div class="section-head"><h2>Répartition des dépenses</h2></div><div class="panel" id="categorySummary"><p class="empty">Ajoute tes premières opérations pour voir la répartition.</p></div>
+ <div class="section-head"><h2>Dernières opérations</h2><button class="text-btn" data-go="operations">Tout voir</button></div><div id="recent" class="panel"><p class="empty">Aucune opération enregistrée.</p></div>
+</section>
+<section id="operations" class="view">
+ <h2>Opérations</h2>
+ <form id="transactionForm" class="panel form">
+  <div class="seg"><button type="button" class="selected" data-kind="expense">Dépense</button><button type="button" data-kind="income">Revenu</button></div>
+  <input type="hidden" id="kind" value="expense">
+  <label>Intitulé<input id="label" required maxlength="70" placeholder="Ex. Courses alimentaires"></label>
+  <div class="two"><label>Montant (€)<input id="amount" required type="number" min="0.01" step="0.01" placeholder="45,50"></label><label>Date<input id="date" type="date" required></label></div>
+  <div class="two"><label>Catégorie<select id="category"></select></label><label>Personne<select id="person"><option>Commun</option><option>Adulte 1</option><option>Adulte 2</option><option>Enfant 1</option><option>Enfant 2</option></select></label></div>
+  <label>Note (facultatif)<input id="note" maxlength="120" placeholder="Détail supplémentaire"></label>
+  <button class="primary" type="submit">＋ Enregistrer l'opération</button>
+ </form>
+ <div class="section-head"><h2>Historique</h2><select id="filter"><option value="all">Tout</option><option value="expense">Dépenses</option><option value="income">Revenus</option></select></div>
+ <div id="transactions"></div>
+</section>
+<section id="budget" class="view">
+ <h2>Budgets mensuels</h2>
+ <article class="panel form"><label>Budget global du foyer (€)<input id="globalBudget" type="number" min="0" step="0.01" placeholder="Ex. 3000"></label><button class="primary" id="saveGlobal">Enregistrer le budget global</button></article>
+ <h3>Plafonds par catégorie</h3>
+ <div id="categoryBudgets"></div>
+</section>
+<section id="savings" class="view">
+ <h2>Objectifs d'épargne</h2>
+ <form id="goalForm" class="panel form"><label>Nom du projet<input id="goalName" required placeholder="Vacances, voiture…"></label><div class="two"><label>Objectif (€)<input id="goalTarget" type="number" min="0.01" step="0.01" required></label><label>Déjà épargné (€)<input id="goalSaved" type="number" min="0" step="0.01" value="0" required></label></div><button class="primary">＋ Ajouter un objectif</button></form>
+ <div id="goals"></div>
+</section>
+<section class="tools">
+ <h2>Données et sauvegarde</h2><div class="panel form"><p class="hint">Tes données restent sur cet appareil. Pense à faire une sauvegarde régulière.</p><button id="export" class="secondary">Exporter les opérations (CSV)</button><button id="backup" class="secondary">Télécharger une sauvegarde complète</button><label class="file-btn">Restaurer une sauvegarde<input id="restore" type="file" accept="application/json"></label><button id="reset" class="danger">Effacer toutes les données</button></div>
+</section>
+</main>
+<footer><span>MON BUDGET FAMILIAL</span><button id="toolsBtn">⚙ Sauvegarde & paramètres</button></footer>
+<script src="app.js"></script>
+</body></html>
