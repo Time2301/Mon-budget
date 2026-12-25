@@ -10,46 +10,58 @@
 <body>
 <header class="hero">
  <div class="top"><div><small>ESPACE FAMILIAL</small><h1>Mon Budget</h1></div><div class="wallet">▣</div></div>
- <small class="muted">SOLDE DU MOIS</small><div class="balance" id="balance">0,00 €</div>
- <div class="summary"><div><small>↗ Revenus</small><strong id="income">0,00 €</strong></div><div><small>↘ Dépenses</small><strong id="expenses">0,00 €</strong></div></div>
+ <div class="balance-grid">
+  <div class="balance-card forecast"><small>PRÉVISIONNEL DU MOIS</small><div class="balance" id="forecastBalance">0,00 €</div></div>
+  <div class="balance-card actual"><small>SOLDE RÉEL DU COMPTE</small><div class="balance" id="actualBalance">0,00 €</div></div>
+ </div>
+ <div class="summary"><div><small>↗ Revenus prévus</small><strong id="income">0,00 €</strong></div><div><small>↘ Dépenses prévues</small><strong id="expenses">0,00 €</strong></div></div>
 </header>
 <nav class="tabs">
  <button class="active" data-tab="home">Accueil</button><button data-tab="operations">Opérations</button><button data-tab="budget">Budgets</button><button data-tab="savings">Épargne</button>
 </nav>
 <main>
 <section id="home" class="view active">
- <div class="section-head"><h2>Vue d'ensemble</h2><input id="month" type="month"></div>
- <article class="panel"><div class="row"><div><small>Budget mensuel global</small><h2 id="budgetTotal">À définir</h2></div><span class="pill" id="budgetPercent">0 %</span></div><div class="progress"><i id="progressBar"></i></div><div class="row small"><span id="spentText">Dépensé : 0 €</span><b id="remainingText">Reste : 0 €</b></div></article>
- <div class="section-head"><h2>Répartition des dépenses</h2></div><div class="panel" id="categorySummary"><p class="empty">Ajoute tes premières opérations pour voir la répartition.</p></div>
+ <div class="section-head"><h2>Vue d'ensemble</h2><input id="month" type="month" aria-label="Mois affiché"></div>
+ <article class="panel"><div class="row"><div><small>Budget mensuel global</small><h2 id="budgetTotal">À définir</h2></div><span class="pill" id="budgetPercent">0 %</span></div><div class="progress"><i id="progressBar"></i></div><div class="row small"><span id="spentText">Dépenses prévues : 0 €</span><b id="remainingText">Reste : 0 €</b></div></article>
+ <div class="mini-balances"><article class="panel"><small>Prévisionnel du mois</small><strong id="homeForecast">0,00 €</strong></article><article class="panel"><small>Réel (opérations cochées)</small><strong id="homeActual">0,00 €</strong></article></div>
+ <div class="section-head"><h2>Répartition des dépenses prévues</h2></div><div class="panel" id="categorySummary"><p class="empty">Ajoute tes premières opérations pour voir la répartition.</p></div>
  <div class="section-head"><h2>Dernières opérations</h2><button class="text-btn" data-go="operations">Tout voir</button></div><div id="recent" class="panel"><p class="empty">Aucune opération enregistrée.</p></div>
 </section>
 <section id="operations" class="view">
  <h2>Opérations</h2>
+ <p class="intro">Ajoute une opération ponctuelle ou programme-la pour qu'elle revienne automatiquement chaque mois, trimestre ou année.</p>
  <form id="transactionForm" class="panel form">
   <div class="seg"><button type="button" class="selected" data-kind="expense">Dépense</button><button type="button" data-kind="income">Revenu</button></div>
   <input type="hidden" id="kind" value="expense">
-  <label>Intitulé<input id="label" required maxlength="70" placeholder="Ex. Courses alimentaires"></label>
-  <div class="two"><label>Montant (€)<input id="amount" required type="number" min="0.01" step="0.01" placeholder="45,50"></label><label>Date<input id="date" type="date" required></label></div>
+  <label>Intitulé<input id="label" required maxlength="70" placeholder="Ex. Loyer, salaire, électricité"></label>
+  <div class="two"><label>Montant prévu (€)<input id="amount" required type="number" min="0.01" step="0.01" placeholder="850,00"></label><label>Date de la 1re opération<input id="date" type="date" required></label></div>
   <div class="two"><label>Catégorie<select id="category"></select></label><label>Personne<select id="person"><option>Commun</option><option>Adulte 1</option><option>Adulte 2</option><option>Enfant 1</option><option>Enfant 2</option></select></label></div>
+  <label>Récurrence<select id="recurrence"><option value="none">Aucune — ponctuelle</option><option value="1">Tous les mois</option><option value="3">Tous les 3 mois</option><option value="6">Tous les 6 mois</option><option value="12">Tous les ans</option><option value="custom">Personnalisée</option></select></label>
+  <label id="customIntervalWrap" class="hidden">Répéter tous les <span class="inline-field"><input id="customInterval" type="number" min="2" max="120" value="2"> mois</span></label>
+  <label class="checkline"><input id="variableAmount" type="checkbox"> Le montant peut varier d'un mois à l'autre</label>
   <label>Note (facultatif)<input id="note" maxlength="120" placeholder="Détail supplémentaire"></label>
   <button class="primary" type="submit">＋ Enregistrer l'opération</button>
  </form>
- <div class="section-head"><h2>Historique</h2><select id="filter"><option value="all">Tout</option><option value="expense">Dépenses</option><option value="income">Revenus</option></select></div>
+ <div class="section-head"><h2>Opérations du mois</h2><select id="filter"><option value="all">Tout</option><option value="expense">Dépenses</option><option value="income">Revenus</option></select></div>
+ <p class="hint">Coche la case située à droite du montant lorsque l'opération est réellement passée. Tu peux alors ajuster le montant réel si nécessaire.</p>
  <div id="transactions"></div>
+ <div class="section-head"><h2>Programmations récurrentes</h2></div><div id="recurringList"></div>
 </section>
 <section id="budget" class="view">
  <h2>Budgets mensuels</h2>
- <article class="panel form"><label>Budget global du foyer (€)<input id="globalBudget" type="number" min="0" step="0.01" placeholder="Ex. 3000"></label><button class="primary" id="saveGlobal">Enregistrer le budget global</button></article>
- <h3>Plafonds par catégorie</h3>
- <div id="categoryBudgets"></div>
+ <article class="panel form"><label>Budget global du foyer (€)<input id="globalBudget" type="number" min="0" step="0.01" placeholder="Ex. 3000"></label><button class="primary" id="saveGlobal" type="button">Enregistrer le budget global</button></article>
+ <h3>Plafonds par catégorie</h3><div id="categoryBudgets"></div>
 </section>
 <section id="savings" class="view">
  <h2>Objectifs d'épargne</h2>
- <form id="goalForm" class="panel form"><label>Nom du projet<input id="goalName" required placeholder="Vacances, voiture…"></label><div class="two"><label>Objectif (€)<input id="goalTarget" type="number" min="0.01" step="0.01" required></label><label>Déjà épargné (€)<input id="goalSaved" type="number" min="0" step="0.01" value="0" required></label></div><button class="primary">＋ Ajouter un objectif</button></form>
- <div id="goals"></div>
+ <form id="goalForm" class="panel form"><label>Nom du projet<input id="goalName" required placeholder="Vacances, voiture…"></label><div class="two"><label>Objectif (€)<input id="goalTarget" type="number" min="0.01" step="0.01" required></label><label>Déjà épargné (€)<input id="goalSaved" type="number" min="0" step="0.01" value="0" required></label></div><button class="primary">＋ Ajouter un objectif</button></form><div id="goals"></div>
 </section>
 <section class="tools">
- <h2>Données et sauvegarde</h2><div class="panel form"><p class="hint">Tes données restent sur cet appareil. Pense à faire une sauvegarde régulière.</p><button id="export" class="secondary">Exporter les opérations (CSV)</button><button id="backup" class="secondary">Télécharger une sauvegarde complète</button><label class="file-btn">Restaurer une sauvegarde<input id="restore" type="file" accept="application/json"></label><button id="reset" class="danger">Effacer toutes les données</button></div>
+ <h2>Données et sauvegarde</h2><div class="panel form">
+  <p class="hint">Tes données restent sur cet appareil. Fais une sauvegarde régulière. Le solde de départ correspond au solde bancaire réel au début de ton suivi ; les opérations cochées viennent ensuite s'y ajouter ou s'en déduire.</p>
+  <label>Solde bancaire de départ (€)<input id="openingBalance" type="number" step="0.01" placeholder="Ex. 1250,00"></label><button id="saveOpening" class="primary" type="button">Enregistrer le solde de départ</button>
+  <button id="export" class="secondary" type="button">Exporter les opérations (CSV)</button><button id="backup" class="secondary" type="button">Télécharger une sauvegarde complète</button><label class="file-btn">Restaurer une sauvegarde<input id="restore" type="file" accept="application/json"></label><button id="reset" class="danger" type="button">Effacer toutes les données</button>
+ </div>
 </section>
 </main>
 <footer><span>MON BUDGET FAMILIAL</span><button id="toolsBtn">⚙ Sauvegarde & paramètres</button></footer>
